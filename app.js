@@ -1,23 +1,22 @@
 const selected = [
-  ["mix", "English", "4:5", "00:05"],
-  ["anchor", "German", "1:1", "00:06"],
-  ["lifestyle", "English", "4:5", "00:06"],
-  ["interview", "English", "4:5", "00:10"],
-  ["night", "German", "1:1", "00:11"],
-  ["story", "English", "4:5", "00:06"],
-  ["study", "German", "1:1", "00:10"],
-  ["neon", "English", "4:5", "00:07"],
-  ["studio", "Norwegian", "4:5", "00:12"],
-  ["citrus", "French", "1:1", "00:09"],
-  ["talk", "English", "1:1", "00:07"],
-  ["spoon", "English", "4:5", "00:10"],
-  ["portrait", "Norwegian", "4:5", "00:11"],
-  ["water", "German", "4:5", "00:10"],
-  ["routine", "French", "1:1", "00:10"],
-  ["pour", "French", "1:1", "00:07"],
-  ["flow", "English", "1:1", "00:13"],
-  ["coffee", "German", "4:5", "00:08"],
-  ["gym", "German", "4:5", "00:06"],
+  ["mix", "English", "4:5", "02:19"],
+  ["anchor", "German", "1:1", "04:21"],
+  ["lifestyle", "English", "4:5", "01:58"],
+  ["interview", "English", "4:5", "03:45"],
+  ["night", "German", "1:1", "03:48"],
+  ["story", "English", "4:5", "04:01"],
+  ["study", "German", "1:1", "01:39"],
+  ["neon", "English", "4:5", "02:39"],
+  ["studio", "Norwegian", "4:5", "05:12"],
+  ["citrus", "French", "1:1", "01:15"],
+  ["talk", "English", "1:1", "02:06"],
+  ["spoon", "English", "4:5", "02:29"],
+  ["portrait", "Norwegian", "4:5", "02:21"],
+  ["water", "German", "4:5", "02:13"],
+  ["pour", "French", "1:1", "02:28"],
+  ["flow", "English", "1:1", "03:17"],
+  ["coffee", "German", "4:5", "01:59"],
+  ["gym", "German", "4:5", "01:53"],
 ].map(([id, language, ratio, time], i) => ({
   id,
   language,
@@ -80,7 +79,7 @@ function setLanguage(lang) {
   });
   selected.forEach((p) => {
     const button = gallery.children[p.index];
-    const label = lang === "ru" ? "Смотреть видео" : "Play video";
+    const label = lang === "ru" ? "Смотреть ролик целиком" : "Play full video";
     button.setAttribute(
       "aria-label",
       [label + " " + (p.index + 1), languageName(p), p.time].join(", "),
@@ -104,7 +103,9 @@ languageMenu.querySelectorAll("button").forEach((button) => {
   });
 });
 let current = selected[0];
-const videoPath = (id) => "media/" + id + ".mp4";
+const previewPath = (id) => "media/" + id + ".mp4";
+const videoPath = (id) =>
+  "https://meep000-nutra.yellow-hare-1919.chatgpt.site/full/" + id + ".mp4";
 const canPreview = () => !reduce.matches && !navigator.connection?.saveData;
 let hoverCard;
 function stopHover() {
@@ -153,7 +154,7 @@ function render() {
     button.addEventListener("pointerenter", (ev) => {
       if (ev.pointerType === "mouse")
         delay = setTimeout(
-          () => preview(button.querySelector(".art"), videoPath(p.id)),
+          () => preview(button.querySelector(".art"), previewPath(p.id)),
           300,
         );
     });
