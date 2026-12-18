@@ -121,10 +121,8 @@ html:lang(ru) .player-top h2,
 header,
 nav,
 nav a,
-.actions,
 .experience,
 .brand,
-.reel-button,
 .ways {
   display: flex;
   align-items: center;
@@ -206,13 +204,9 @@ nav a:hover,
 .intro {
   display: grid;
   grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
-  grid-template-areas: "intro tools" "actions tools";
-  gap: 24px clamp(36px, 5vw, 82px);
+  column-gap: clamp(36px, 5vw, 82px);
   align-items: center;
   padding: clamp(36px, 3.8vw, 60px) 0;
-}
-.intro-text {
-  grid-area: intro;
 }
 h1 {
   font-size: clamp(50px, 5.75vw, 94px);
@@ -259,13 +253,6 @@ html:lang(ru) h1 {
   max-width: 36em;
   text-wrap: pretty;
 }
-.actions {
-  grid-area: actions;
-  gap: 22px;
-}
-.toolkit {
-  grid-area: tools;
-}
 .toolkit h2 {
   font-size: clamp(24px, 2.1vw, 32px);
   font-weight: 610;
@@ -302,6 +289,7 @@ html:lang(ru) h1 {
 }
 .tools-toggle {
   display: inline-flex;
+  justify-self: start;
   align-items: center;
   font-size: 15px;
   gap: 6px;
@@ -314,26 +302,6 @@ html:lang(ru) h1 {
 }
 .tools-toggle[aria-expanded="true"] svg {
   transform: rotate(-90deg);
-}
-.reel-button {
-  flex: none;
-  padding: 17px 24px;
-  gap: 11px;
-  background: var(--lime);
-  color: #101010;
-  border-radius: 50px;
-  font-weight: 700;
-  transition: 0.24s;
-}
-.reel-time {
-  font: 500 13px/1.2 var(--mono);
-  border-left: 1px solid #14161158;
-  padding-left: 17px;
-  margin-left: 6px;
-}
-.reel-button:hover {
-  transform: translateY(-3px);
-  background: #d6ff8c;
 }
 .gallery {
   display: grid;
@@ -484,9 +452,6 @@ dialog {
   margin: auto;
   overscroll-behavior: contain;
 }
-dialog.wide {
-  width: min(95vw, 1100px);
-}
 dialog::backdrop {
   background: #040405eb;
   backdrop-filter: blur(12px);
@@ -553,11 +518,6 @@ dialog button:hover {
   height: min(68dvh, 820px);
   margin: auto;
 }
-.wide .screen video {
-  height: auto;
-  max-height: 68dvh;
-  aspect-ratio: 16/9;
-}
 .fail {
   position: absolute;
   inset: 0;
@@ -597,10 +557,6 @@ dialog button:hover {
     bottom: 26px;
     font-size: 12px;
   }
-  .reel-button {
-    padding: 15px 19px;
-    font-size: 15px;
-  }
 }
 @media (max-width: 960px) {
   .gallery {
@@ -611,9 +567,8 @@ dialog button:hover {
   }
   .intro {
     grid-template-columns: 100%;
-    grid-template-areas: "intro" "actions" "tools";
-    gap: 20px;
-    padding-block: 32px;
+    row-gap: 6px;
+    padding-block: 32px 20px;
   }
   .bio {
     max-width: 42em;
@@ -708,8 +663,7 @@ dialog button:hover {
 }
 @media (max-width: 545px) {
   .intro {
-    padding-block: 28px 25px;
-    gap: 18px;
+    padding-block: 28px 16px;
   }
   .experience {
     display: block;
@@ -731,24 +685,9 @@ dialog button:hover {
   .toolkit dt {
     margin-bottom: 3px;
   }
-  .actions {
-    gap: 12px;
-    justify-content: space-between;
-    flex-wrap: wrap;
-  }
   .tools-toggle {
     font-size: 14px;
     gap: 3px;
-  }
-  .reel-button {
-    padding: 13px 18px;
-    font-size: 14px;
-    gap: 9px;
-  }
-  .reel-time {
-    padding-left: 12px;
-    margin-left: 3px;
-    font-size: 12px;
   }
   .piece {
     border-radius: 12px;
@@ -800,8 +739,7 @@ dialog button:hover {
   #dismiss {
     background: #1010109c;
   }
-  .screen video,
-  .wide .screen video {
+  .screen video {
     height: 92dvh;
     max-height: none;
   }
@@ -818,11 +756,6 @@ dialog button:hover {
   }
 }
 
-@media (max-width: 465px) {
-  html:lang(ru) .reel-time {
-    display: none;
-  }
-}
 @media (max-width: 425px) {
   .languages button {
     padding: 0;
@@ -837,13 +770,6 @@ dialog button:hover {
   }
 }
 @media (max-width: 375px) {
-  .reel-time {
-    display: none;
-  }
-  .actions {
-    justify-content: flex-start;
-    gap: 18px;
-  }
   .brand {
     font-size: 19px;
     gap: 5px;
@@ -855,24 +781,9 @@ dialog button:hover {
   nav {
     gap: 5px;
   }
-  html:lang(ru) .actions {
-    gap: 8px;
-    justify-content: space-between;
-  }
-  html:lang(ru) .reel-button {
-    padding-inline: 12px;
-    gap: 6px;
-  }
 }
 @media (max-width: 345px) {
   .brand svg {
     display: none;
-  }
-  html:lang(ru) .reel-button {
-    font-size: 13px;
-    padding-inline: 10px;
-  }
-  html:lang(ru) .tools-toggle {
-    font-size: 13px;
   }
 }

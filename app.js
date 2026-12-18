@@ -25,7 +25,6 @@ const selected = [
   time,
   index: i,
 }));
-const reel = { id: "showreel", time: "00:24" };
 const $ = (s) => document.querySelector(s);
 const gallery = $("#gallery"),
   modal = $("#player"),
@@ -104,7 +103,7 @@ languageMenu.querySelectorAll("button").forEach((button) => {
     }
   });
 });
-let current = reel;
+let current = selected[0];
 const videoPath = (id) => "media/" + id + ".mp4";
 const canPreview = () => !reduce.matches && !navigator.connection?.saveData;
 let hoverCard;
@@ -182,33 +181,18 @@ document.addEventListener("visibilitychange", () => {
 function openPlayer(p) {
   stopHover();
   current = p;
-  modal.classList.toggle("wide", p === reel);
   $(".fail").hidden = true;
-  $(".step").hidden = p === reel;
-  $("#title").textContent =
-    p === reel
-      ? language === "ru"
-        ? "Meep000 — Шоурил"
-        : "Meep000 — Showreel"
-      : languageName(p) + " · " + p.ratio + " · " + p.time;
+  $("#title").textContent = languageName(p) + " · " + p.ratio + " · " + p.time;
   $("#format").textContent =
-    p === reel
-      ? "00:24"
-      : String(p.index + 1).padStart(2, "0") + " / " + selected.length;
+    String(p.index + 1).padStart(2, "0") + " / " + selected.length;
   if (!modal.open) modal.showModal();
-  player.poster =
-    p === reel ? "media/reel.jpg" : "media/thumb-" + p.id + ".jpg";
+  player.poster = "media/thumb-" + p.id + ".jpg";
   player.src = videoPath(p.id);
   $("#direct").href = player.src;
   player.play().catch(() => {});
 }
 function step(n) {
-  if (current !== reel)
-    openPlayer(
-      selected[
-        (selected.indexOf(current) + n + selected.length) % selected.length
-      ],
-    );
+  openPlayer(selected[(current.index + n + selected.length) % selected.length]);
 }
 $("#next").onclick = () => step(1);
 $("#prev").onclick = () => step(-1);
@@ -238,14 +222,6 @@ modal.addEventListener("close", () => {
   player.removeAttribute("src");
   player.load();
 });
-document.querySelectorAll("[data-open]").forEach(
-  (a) =>
-    (a.onclick = (e) => {
-      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-      e.preventDefault();
-      openPlayer(reel);
-    }),
-);
 
 // Keep the videos close to the introduction on small screens.
 const compactIntro = matchMedia("(max-width: 960px)");

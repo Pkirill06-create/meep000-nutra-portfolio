@@ -2,7 +2,7 @@
 
 [English](https://meep000-nutra.yellow-hare-1919.chatgpt.site/?lang=en) · [Русский](https://meep000-nutra.yellow-hare-1919.chatgpt.site/?lang=ru)
 
-A bilingual portfolio featuring a 24-second showreel and nineteen video excerpts in English, French, German and Norwegian.
+A bilingual portfolio featuring nineteen video excerpts in English, French, German and Norwegian.
 
 ## Viewing
 
@@ -14,7 +14,7 @@ The language selector updates the page and video player without reloading. A lin
 
 ## Editing the gallery
 
-Edit the ordered list in `app.js`. Each item specifies the media ID, language, aspect ratio and displayed duration. Add a matching `media/ID.mp4` (H.264 with AAC audio) and `media/thumb-ID.jpg` poster. Keep the fallback links in `index.html` in sync. The showreel uses `media/showreel.mp4` and `media/reel.jpg`.
+Edit the ordered list in `app.js`. Each item specifies the media ID, language, aspect ratio and displayed duration. Add a matching `media/ID.mp4` (H.264 with AAC audio) and `media/thumb-ID.jpg` poster. Keep the fallback links in `index.html` in sync.
 
 Contact links are in the header and footer of `index.html`. The two self-hosted fonts have their licenses in `fonts/`.
 
